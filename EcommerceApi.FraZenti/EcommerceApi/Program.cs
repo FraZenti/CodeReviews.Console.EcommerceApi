@@ -23,6 +23,7 @@ var app = builder.Build();
 using(var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<EcommerceApiContext>();
+    context.Database.Migrate();
     await Seeder.FillCategories(context);
     await Seeder.FillProducts(context);
 }
