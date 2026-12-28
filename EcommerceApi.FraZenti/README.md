@@ -15,28 +15,21 @@ What you can do with it:
 
 ## How to Run
 
-You need the .NET SDK (the projects use net10.0), SQL Server (Express or LocalDB), and the Entity Framework command line tool:
+You need the .NET SDK (the projects use net10.0) and SQL Server (Express or LocalDB).
 
-```
-dotnet tool install --global dotnet-ef
-```
-
-1. Clone the repository.
+1. Clone the repository and open a terminal in the `EcommerceApi.FraZenti` folder.
 2. Open `appsettings.json` in the API project (`EcommerceApi`) and put your own SQL Server in the connection string. The default is:
    ```json
    "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=EcommerceApi;Trusted_Connection=True;TrustServerCertificate=True;"
    ```
    If the connection fails, check that the SQL Server service (and the SQL Server Browser service for a named instance like SQLEXPRESS) is running.
-3. From the API folder (`EcommerceApi`), create the database with the migrations that are in the repository:
+3. Go into the API folder and start the API:
    ```
-   dotnet ef database update
-   ```
-4. Still in the API folder, start the API:
-   ```
+   cd EcommerceApi
    dotnet run
    ```
-   The API runs at `http://localhost:5292` (check the "Now listening on" line). On the first start it fills the empty database with 3 categories (Auto, Motorbike, Truck) and 6 products with a stock of 10 each. Swagger is at `http://localhost:5292/swagger`.
-5. Open a second terminal, go to the solution folder and start the console app:
+   The API runs at `http://localhost:5292` (check the "Now listening on" line). On the first start it creates the database and the tables from the migrations, and then fills the empty tables with 3 categories (Auto, Motorbike, Truck) and 6 products with a stock of 10 each. Swagger is at `http://localhost:5292/swagger`.
+4. Open a second terminal in the `EcommerceApi.FraZenti` folder and start the console app:
    ```
    dotnet run --project EcommerceConsole
    ```
@@ -49,7 +42,9 @@ Both programs have to run at the same time, so start the API first. If your API 
 2. The collection has a variable `baseUrl` (`http://localhost:5292`). Change it if your port is different.
 3. The requests are grouped by controller. Every group has a sub-folder with the error cases (bad input, missing ids, not enough stock).
 
-The collection was written for the freshly seeded database. Run the requests from top to bottom once. Some requests change data: "Create sale" lowers the stock, so running it many times will eventually give "Insufficient stock" errors. "Get sale" asks for sale 1, which only exists after the first sale has been created. To start again, drop the database (`dotnet ef database drop`) and run `dotnet ef database update` again.
+The collection was written for the freshly seeded database. Run the requests from top to bottom once. Some requests change data: "Create sale" lowers the stock, so running it many times will eventually give "Insufficient stock" errors. "Get sale" asks for sale 1, which only exists after the first sale has been created.
+
+To start again, drop the database with `dotnet ef database drop` (this needs the tool: `dotnet tool install --global dotnet-ef`) and start the API again. It creates the database from scratch.
 
 ---
 
