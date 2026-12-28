@@ -15,6 +15,7 @@ public class Menu
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<MenuOptions>()
                     .Title("Main Menu")
+                    .UseConverter(PrintMainMenu)
                     .AddChoices(Enum.GetValues<MenuOptions>())
             );
 
@@ -50,6 +51,7 @@ public class Menu
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<CategoryOptions>()
                     .Title("Category Menu")
+                    .UseConverter(PrintCategoryMenu)
                     .AddChoices(Enum.GetValues<CategoryOptions>())
             );
 
@@ -94,6 +96,7 @@ public class Menu
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<ProductOptions>()
                     .Title("Product Menu")
+                    .UseConverter(PrintProductMenu)
                     .AddChoices(Enum.GetValues<ProductOptions>())
             );
 
@@ -137,6 +140,7 @@ public class Menu
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<SaleOptions>()
                     .Title("Sale Menu")
+                    .UseConverter(PrintSaleMenu)
                     .AddChoices(Enum.GetValues<SaleOptions>())
             );
 
@@ -165,6 +169,44 @@ public class Menu
             }
         }
     }
+
+    private static string PrintMainMenu(MenuOptions choice) => choice switch
+    {
+        MenuOptions.Categories => "Categories",
+        MenuOptions.Products => "Products",
+        MenuOptions.Sales => "Sales",
+        MenuOptions.Exit => "Exit",
+        _ => "Unknown"
+    };
+
+    private static string PrintCategoryMenu(CategoryOptions choice) => choice switch
+    {
+        CategoryOptions.CreateCategory => "Create category",
+        CategoryOptions.GetCategoryById => "Get category by ID",
+        CategoryOptions.HideShowCategory => "Hide/Show category",
+        CategoryOptions.ListCategories => "List categories",
+        CategoryOptions.BackToMainMenu => "Back to main menu",
+        _ => "Unknown"
+    };
+
+    private static string PrintProductMenu(ProductOptions choice) => choice switch
+    {
+        ProductOptions.CreateProduct => "Create product",
+        ProductOptions.GetProductById => "Get product by ID",
+        ProductOptions.HideShowProduct => "Hide/Show product",
+        ProductOptions.ListProducts => "List products",
+        ProductOptions.BackToMainMenu => "Back to main menu",
+        _ => "Unknown"
+    };
+
+    private static string PrintSaleMenu(SaleOptions choice) => choice switch
+    {
+        SaleOptions.CreateSale => "Create sale",
+        SaleOptions.GetSaleById => "Get sale by ID",
+        SaleOptions.ListSales => "List sales",
+        SaleOptions.BackToMainMenu => "Back to main menu",
+        _ => "Unknown"
+    };
 
     public static void WaitForKey()
     {
